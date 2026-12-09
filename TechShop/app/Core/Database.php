@@ -6,10 +6,9 @@ class Database {
     public static function getConnection(): PDO {
         if (self::$pdo === null) {
             // Le terminal peut préciser une connexion locale. Sinon, on utilise Config.php.
-            $dsn = getenv('TECHSHOP_DSN') ?: Config::DSN;
-            $utilisateur = getenv('TECHSHOP_DB_USER') ?: Config::USER;
-            $motDePasse = getenv('TECHSHOP_DB_PASSWORD');
-            if ($motDePasse === false) $motDePasse = Config::PASSWORD;
+            $dsn = option('TECHSHOP_DSN', Config::DSN);
+            $utilisateur = option('TECHSHOP_DB_USER', Config::USER);
+            $motDePasse = option('TECHSHOP_DB_PASSWORD', Config::PASSWORD);
             self::$pdo = new PDO($dsn, $utilisateur, $motDePasse, [
                 PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,

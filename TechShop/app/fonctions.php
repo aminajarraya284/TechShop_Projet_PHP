@@ -23,3 +23,10 @@ function verifierPost(): void {
 }
 function admin(): bool { return !empty($_SESSION['admin']); }
 function exigerAdmin(): void { if (!admin()) redirect('controller=admin&action=login'); }
+function client(): bool { return !empty($_SESSION['client']['id']); }
+function exigerClient(): void { if (!client()) { $_SESSION['apres_connexion']='commande'; flash('Connectez-vous ou créez un compte pour continuer.'); redirect('controller=client&action=login'); } }
+function option(string $nom, $defaut='') {
+    static $config;
+    if ($config===null) { $fichier=__DIR__.'/../config.local.php'; $config=is_file($fichier) ? require $fichier : []; }
+    $valeur=getenv($nom); return $valeur===false ? ($config[$nom] ?? $defaut) : $valeur;
+}

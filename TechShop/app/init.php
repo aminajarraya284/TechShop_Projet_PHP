@@ -10,5 +10,6 @@ spl_autoload_register(function ($classe) {
     }
 });
 require_once __DIR__ . '/fonctions.php';
+date_default_timezone_set(option('TECHSHOP_TIMEZONE','Africa/Tunis'));
 // Token aléatoire utilisé pour vérifier l'origine des formulaires POST (CSRF).
 if (!isset($_SESSION['csrf'])) $_SESSION['csrf'] = bin2hex(random_bytes(32));

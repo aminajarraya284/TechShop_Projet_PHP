@@ -3,12 +3,13 @@
 <div class="inline">
 <a class="button" href="index.php?controller=admin&action=form">+ Ajouter un produit</a>
 <a class="button secondary" href="index.php?controller=admin&action=commandes">Voir les commandes</a>
+<a class="button secondary" href="index.php?controller=categorie">Gérer les catégories</a>
 </div>
 <div class="table-wrap">
 <table>
 <thead>
 <tr>
-<th>ID</th>
+<th>Référence</th>
 <th>Désignation</th>
 <th>Marque</th>
 <th>Prix</th>
@@ -21,10 +22,11 @@
 <?php foreach ($produits as $p): ?>
 <tr>
 <td>
-<?= e($p['id']) ?>
+<?= e($p['reference']) ?>
 </td>
 <td>
 <?= e($p['designation']) ?>
+<br><small><?= $p['disponible'] ? 'Disponible' : 'Indisponible' ?><?= $p['promotion'] ? ' · Promotion' : '' ?></small>
 </td>
 <td>
 <?= e($p['marque']) ?>

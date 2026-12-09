@@ -8,7 +8,9 @@ $routes = [
     'produit'=>['index','detail','recherche'],
     'panier'=>['index','ajouter','modifier','vider'],
     'commande'=>['index','save'],
-    'admin'=>['index','login','logout','form','save','delete','commandes']
+    'admin'=>['index','login','logout','form','save','delete','commandes','commande','valider','notifier'],
+    'client'=>['inscription','login','logout','commandes'],
+    'categorie'=>['index','form','save','delete']
 ];
 if (!isset($routes[$controllerName]) || !in_array($action,$routes[$controllerName],true)) { http_response_code(404); exit('Page introuvable.'); }
 try {

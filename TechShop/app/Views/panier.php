@@ -21,6 +21,7 @@
 <tr>
 <td>
 <?= e($p['designation']) ?>
+<?php if (!$p['disponible']): ?><p class="error">Produit indisponible : retirez-le pour commander.</p><?php endif; ?>
 <?php if ($p['quantite'] > $p['stock']): ?>
 <p class="error">Stock disponible : <?= e($p['stock']) ?>
 </p>

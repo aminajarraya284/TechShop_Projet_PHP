@@ -1,0 +1,5 @@
+<h1>Gestion des catégories</h1><div class="inline"><a class="button" href="index.php?controller=categorie&action=form">+ Ajouter une catégorie</a><a href="index.php?controller=admin">Produits</a></div>
+<div class="table-wrap"><table class="table mb-0"><thead><tr><th>Code</th><th>Nom</th><th>Description</th><th>Actions</th></tr></thead><tbody>
+<?php foreach ($categories as $c): ?><tr><td><?= e($c['code']) ?></td><td><?= e($c['nom']) ?></td><td><?= e($c['description']) ?></td><td><div class="inline"><a href="index.php?controller=categorie&action=form&id=<?= e($c['id']) ?>">Modifier</a><form method="post" action="index.php?controller=categorie&action=delete" onsubmit="return confirm('Supprimer cette catégorie ?')"><input type="hidden" name="csrf" value="<?= csrf() ?>"><input type="hidden" name="id" value="<?= e($c['id']) ?>"><button class="danger">Supprimer</button></form></div></td></tr><?php endforeach; ?>
+<?php if (!$categories): ?><tr><td colspan="4">Aucune catégorie.</td></tr><?php endif; ?>
+</tbody></table></div>

@@ -8,7 +8,7 @@ class PanierController extends Controller {
         verifierPost();
         $id = entier($_POST,'id'); $qte = entier($_POST,'quantite');
         $p = (new ProduitModel())->find($id); $panier = new Panier();
-        if (!$p || $qte < 1 || $qte + $panier->quantite($id) > $p['stock']) flash('Quantité indisponible.');
+        if (!$p || !$p['disponible'] || $qte < 1 || $qte + $panier->quantite($id) > $p['stock']) flash('Quantité indisponible.');
         else { $panier->ajouter($id,$qte); flash('Produit ajouté au panier.'); }
         redirect('controller=panier');
     }
@@ -16,7 +16,7 @@ class PanierController extends Controller {
         verifierPost(); $id = entier($_POST,'id'); $qte = filter_var($_POST['quantite'] ?? null,FILTER_VALIDATE_INT);
         $panier = new Panier(); $p = (new ProduitModel())->find($id);
         if ($qte !== false && $qte === 0) $panier->modifier($id,0);
-        elseif ($p && $qte !== false && $qte > 0 && $qte <= $p['stock']) $panier->modifier($id,$qte);
+        elseif ($p && $p['disponible'] && $qte !== false && $qte > 0 && $qte <= $p['stock']) $panier->modifier($id,$qte);
         else flash('Quantité invalide ou stock insuffisant.');
         redirect('controller=panier');
     }

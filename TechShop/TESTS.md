@@ -1,18 +1,18 @@
 # Vérifications
-## Exécutées dans l'environnement de création
-- Syntaxe PHP : 25 fichiers validés par `php -l` (PHP 8.4).
-- Syntaxe JavaScript : `node --check public/assets/recherche.js` OK.
-- Tests CLI : ajout et cumul des quantités, retrait, vidage, sous-total et total du panier : OK.
-- Serveur PHP local : page de connexion 200, route inconnue 404, accès admin non connecté 302, modification en GET 405, POST sans CSRF 403.
-- En l'absence du pilote PDO MySQL, la page catalogue répond 500 avec un message de configuration compréhensible.
 
-## À exécuter sur XAMPP avec MySQL (non testés ici)
-1. Importer database.sql et charger le catalogue (6 produits au premier import).
-2. Filtrer et rechercher par AJAX, ouvrir les détails.
-3. Ajouter 2 souris au panier, modifier et vérifier le total ; tester quantité supérieure au stock.
-4. Commander : vérifier les tables commande et ligne_commande, le stock et le panier vide.
-5. Tester le cookie avec une deuxième commande, puis décocher mémorisation.
-6. Tester identifiants incorrects, puis admin/admin123 ; tester ajout/modification/suppression et commandes.
-7. Vérifier les données invalides (email incorrect, prix négatif), et deux commandes simultanées sur stock limité.
+## Tests exécutés sur la version adaptée
 
-Le serveur MySQL et le pilote pdo_mysql sont absents de l'environnement de création : aucun parcours dépendant de la base n'a été exécuté. Le projet est prévu pour un environnement local de TP, pas un déploiement public.
+- Syntaxe PHP applicative : `php -l`, sans erreur. JavaScript : `node --check public/assets/recherche.js`, sans erreur.
+- Tests HTTP avec PHP 8.3 et MariaDB 11.4, sur une base temporaire distincte : installation neuve, migration répétée, catalogue/API, filtres, promotions, disponibilité, erreurs 404/405, routes protégées et CSRF.
+- Catégories : création, modification, doublon refusé, suppression et refus de suppression si utilisée.
+- Produits : ajout, modification, suppression, photo valide acceptée, faux fichier image refusé, indisponibilité respectée dans le panier.
+- Clients : inscription, e-mail unique, connexion valide/invalide, déconnexion, affichage échappé et isolation des historiques.
+- Panier/commande : quantités, montant, achat client, stock décrémenté, panier vidé, confirmation invitée refusée. Un stock réduit entre l'ajout et la confirmation bloque l'achat sans enregistrer de commande ; une seconde soumission du panier vidé ne crée pas de doublon.
+- Suivi : date passée refusée, validation, notification locale, validation répétée sans deuxième notification et historique client mis à jour.
+- SMTP : échec correctement signalé, réessai accepté par un serveur SMTP local et absence de nouvel envoi après succès. Aucun e-mail envoyé à un service externe.
+- Edge : catalogue ordinateur/mobile (390 px), Fetch, inscription, catégories et fiche produit admin. Aucun débordement horizontal mobile ni erreur JavaScript.
+- Migration de la base locale existante réussie, données antérieures conservées.
+
+## Sur l'hébergement
+
+Configurer le vrai SMTP et vérifier l'arrivée d'un message dans une boîte de test. Vérifier racine `public/`, permissions `uploads/` et HTTPS. Ces vérifications nécessitent les accès à l'hébergement et à la messagerie.

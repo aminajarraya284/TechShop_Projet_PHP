@@ -12,6 +12,7 @@
 <th>Email</th>
 <th>Total</th>
 <th>Date</th>
+<th>Suivi</th>
 </tr>
 </thead>
 <tbody>
@@ -32,6 +33,7 @@
 <td>
 <?= e($c['created_at']) ?>
 </td>
+<td><span class="tag"><?= $c['statut']==='validee' ? 'Validée' : 'En attente' ?></span> <a href="index.php?controller=admin&action=commande&id=<?= e($c['id']) ?>">Consulter / valider</a></td>
 </tr>
 <?php endforeach; ?>
 </tbody>

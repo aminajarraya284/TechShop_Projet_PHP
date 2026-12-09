@@ -8,9 +8,10 @@
 </p>
 <?php endif; ?>
 <!-- Même vue pour INSERT et UPDATE : la présence de id distingue les deux. -->
-<form class="stack" method="post" action="index.php?controller=admin&action=save">
+<form class="stack" method="post" enctype="multipart/form-data" action="index.php?controller=admin&action=save">
 <input type="hidden" name="csrf" value="<?= csrf() ?>">
 <input type="hidden" name="id" value="<?= e($p['id']) ?>">
+<label>Référence<input name="reference" maxlength="40" pattern="[A-Za-z0-9_-]+" value="<?= e($p['reference']) ?>" required></label>
 <label>Désignation<input name="designation" maxlength="100" value="<?= e($p['designation']) ?>" required>
 </label>
 <label>Marque<input name="marque" maxlength="80" value="<?= e($p['marque']) ?>" required>
@@ -28,6 +29,11 @@
 <?php endforeach; ?>
 </select>
 </label>
+<label>Description<textarea name="description" maxlength="2000" rows="4"><?= e($p['description']) ?></textarea></label>
+<img class="product-photo" src="<?= e($p['photo']) ?>" alt="Photo actuelle du produit">
+<label>Photo (JPG, PNG, WebP, 2 Mo maximum)<input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label>
+<label class="check"><input type="checkbox" name="disponible" value="1" <?= $p['disponible'] ? 'checked' : '' ?>> Disponible à la vente</label>
+<label class="check"><input type="checkbox" name="promotion" value="1" <?= $p['promotion'] ? 'checked' : '' ?>> En promotion</label>
 <button>Enregistrer</button>
 <a href="index.php?controller=admin">Annuler</a>
 </form>
